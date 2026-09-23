@@ -1,0 +1,33 @@
+# Data formats (keeps licensed and large microdata off GitHub)
+*.dta
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.rds
+*.RData
+
+# Preserve folder structure even when empty
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!output/tables/.gitkeep
+!output/figures/.gitkeep
+
+# Stata logs and files
+*.log
+*.smcl
+
+# LaTeX auxiliary build files
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc
+
+# macOS system clutter
+.DS_Store
+.AppleDouble
+.LSOverride

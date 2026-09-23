@@ -1,0 +1,231 @@
+% This XeLaTeX template produces a two-sided article with 11-point times new roman fonts. The template generates sans serif sections and subsections in blue. titlesec and fancyhdr redefine the headers and footers. No need to change any code in the preamble (above the three lines of asterisks).
+
+%This template consists of this main file, 3 secondary tex files that control the title page and abstract, a bibtex file, a bibtex style sheet, and 3 files with results (i.e., tables and figures).
+
+% Typeset the file with XeLaTex. Compile the bibliography with bibtex.
+
+% A short (running) title appears in the header of even-numbered pages. In line 96, replace Short Title with your short title.
+
+% Store your latex tables and pdf or png figures in a results folder.
+
+% Replace the \lipsum entries with your text. Some tables, figures, equations, labels, references, footnotes, etc. are included for you to use as examples. Notice that the figures are pdf files stored in the results folder.
+
+% Remove the comment symbol (%) in line 87 to doublespace.
+
+% To use this template for a MA thesis at Hunter College, (1) replace the documentclass on line 20 with the documentclass on line 21; that is, comment out line 20, and remove the comment symbol (%) to activate line 21. (2) Replace the title and abstract inputs around 1ines 146-154. And (3) Remove several comment symbols to activate several lines between 156 and 162. Your abstract transfers from the paper to the thesis, but you must edit title_page.txt to include your title, name, etc.
+
+% To convert the thesis to a research paper, reverse the steps in line 13.
+%------------------------------------------------------------------------------------------------ 
+
+%\documentclass[11pt, twoside]{article} % use this document class for a research paper
+\documentclass[12pt, twoside]{report} % use this document class for your thesis
+
+% using mathspec to set the fonts
+%\usepackage{mathspec}
+%\setmainfont{Times New Roman}
+%\setmathsfont(Digits){Times New Roman}
+%\setsansfont{Helvetica}
+
+% using other packages
+\usepackage{lipsum}
+\usepackage{graphicx}
+\usepackage[usenames,x11names]{xcolor}
+\usepackage{enumitem}
+\usepackage[strict]{changepage}
+\usepackage{comment}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{dcolumn}
+\usepackage{multicol}
+\usepackage{multirow}
+\usepackage[]{natbib}
+\usepackage[marginparwidth=3.0cm, marginparsep=.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[group-separator={,}]{siunitx}
+\usepackage{colortbl}
+\usepackage[hidelinks]{hyperref}
+%\usepackage{threeparttable} % For better formatting of table notes
+\usepackage[justification=raggedright, font={sf,small,color=myBlue}, labelsep=period, justification=justified, singlelinecheck=false]{caption}
+%\captionsetup{font={sf,small,color=myBlue}}
+%\captionsetup*{textfont=rm, font={sf,footnotesize}, justification=justified}
+\usepackage{setspace}
+\usepackage{import}
+%\usepackage{bbold}
+%\usepackage{dsfont}
+%\usepackage{bbm}
+\usepackage{unicode-math}
+\usepackage{placeins}
+
+% defining colors
+\definecolor{myBlack}{RGB}{0,0,0}
+\definecolor{lgray}{gray}{0.94}
+\definecolor{light-gray}{gray}{0.60}
+\definecolor{myBlue}{RGB}{46, 88, 148}%{92,146,181}
+\definecolor{myIndigo}{RGB}{83,84,138}
+\definecolor{myRed}{RGB}{184,2,2}
+\definecolor{myCyan}{RGB}{0,153,153}
+
+% defining new commands
+\newcommand{\subsubsec}[1]{\noindent\textbf{\sffamily\small\textcolor{myBlue}{#1}}}
+\newcommand{\csubsection}[1]{\subsection*{\sffamily\color{myBlue} #1}}
+\newcommand{\point}[1]{\textsf{#1}}
+\newcommand{\switchfont}[1]{\sffamily\textcolor{myBlue}{#1}}
+\newcolumntype{d}[1]{D{.}{.}{#1} } %the argument for d specifies the maximum number of decimal places
+
+\renewcommand{\thesection}{\arabic{section}}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\sffamily\color{myBlue}}{\thesection.}{1em}{}
+\titleformat{\subsection}{\sffamily\color{myBlue}}{\thesubsection.}{1em}{}
+\titlespacing*{\section}{0pt}{12pt plus 4pt minus 2pt}{0pt plus 2pt minus 2pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 4pt minus 2pt}{0pt plus 2pt minus 2pt}
+
+\usepackage{quoting}
+\quotingsetup{vskip=0pt}
+
+\renewcommand{\abstractname}{\sffamily\color{myBlue}Abstract}
+
+\parindent 1cm
+\parskip 0.2cm
+\topmargin -0.25in
+\oddsidemargin 0.5in
+\evensidemargin 0.5in
+\textwidth 5.5in
+\textheight 8.7in
+%\doublespacing
+
+\usepackage{fancyhdr}
+\fancypagestyle{plain}{% defines the plain style for the title page
+ \fancyhf{}% to clear header and footer
+ \fancyfoot[RO]{\sffamily \thepage}
+ \fancyfoot[LE]{\sffamily \thepage}
+}
+
+\pagestyle{fancy} % sets the style to fancy for all pages except the first pages
+\renewcommand{\sectionmark}[1]{\markright{\color{myBlue}\small\textbf{\thesection}\hspace{.1cm} \color{myBlue}#1}{}}
+\fancyhf{}% to clear header and footer
+\fancyhead[LE]{\sffamily \thepage \quad \small\color{myBlue}Prohibition on Workers}
+\fancyhead[RO]{\sffamily\rightmark \quad \normalsize\color{myBlack}\thepage}
+\renewcommand\headrulewidth{0pt}
+
+\newcommand{\footremember}[2]{%
+    \footnote{#2}
+    \newcounter{#1}
+    \setcounter{#1}{\value{footnote}}%
+}
+\newcommand{\footrecall}[1]{%
+    \footnotemark[\value{#1}]%
+}
+
+\bibpunct{(}{)}{;}{}{}{,}
+\renewcommand*\contentsname{\Large\sffamily\color{myBlue}Contents}
+\renewcommand\listfigurename{\Large\sffamily\color{myBlue}Figures}
+\renewcommand\listtablename{\Large\sffamily\color{myBlue}Tables}
+\renewcommand{\bibsection}{\section*{\bibname}}
+
+\begin{comment}
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\section*{\bibname}% <-- this line was changed from \chapter* to \section*
+      \@mkboth{\MakeUppercase\bibname}{\MakeUppercase\bibname}%
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin\labelwidth
+            \advance\leftmargin\labelsep
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
+\end{comment}
+
+\makeatletter
+\def\input@path{
+  {./}
+  {./Draft_source_files/}
+  {./Draft_source_files/results/}
+  {../results/}
+  {./results/}
+  {../}
+}
+\makeatother
+
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{6}
+
+
+\newcommand{\posscite}[1]{\citeauthor{#1}'s (\citeyear{#1})}
+
+%**********************************************************************
+%**********************************************************************
+%**********************************************************************
+
+\begin{document}
+\pagenumbering{roman}% for thesis, remove comment
+
+
+    
+%
+\input{Draft_source_files/title_page}
+%\input{title_article.tex}
+
+\input{Draft_source_files/Dedications}
+
+\newpage
+\input{Draft_source_files/Acknowledgments}
+
+%\section*{Acknowledgments}
+%I thank ...
+
+\newpage % for thesis, remove comment
+\input{Draft_source_files/abstract_thesis.tex}
+%\input{abstract_article.tex}
+
+\tableofcontents % for thesis, remove comment
+\newpage % for thesis, remove comment
+%\listoffigures
+%\newpage
+\listoftables
+\newpage
+
+
+\pagenumbering{arabic}% for thesis, remove comment
+
+%---------------------
+%---------------------
+\input{Draft_source_files/Introduction}
+\input{Draft_source_files/Background}
+\input{Draft_source_files/Lit Review}
+\input{Draft_source_files/Data}
+\input{Draft_source_files/Methods}
+\input{Draft_source_files/Results}
+\input{Draft_source_files/Conclusion}
+\include{Draft_source_files/Appendix}
+
+%----------------------
+%----------------------
+%\clearpage
+%\pagestyle{plain}
+%\backend
+\fancyhead[RO]{\sffamily \normalsize\color{myBlue}References \quad \normalsize\color{myBlack}\thepage}
+\renewcommand\bibname{References}
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{jpe}
+%\bibliography{My_Library1.bib}
+\bibliography{../My_Library2}
+
+
+%----------------------
+
+\end{document}

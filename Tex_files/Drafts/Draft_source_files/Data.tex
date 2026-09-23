@@ -1,0 +1,28 @@
+\section{Data}
+
+I use the full-count U.S. Census data from 1910–1940 \citep{ruggles_ipums_2025}. Because individual-level identifiers, such as name and place of birth, become publicly available after 72 years, it is possible to link people across all available full-count census years. The linking method developed by \cite*{abramitzky_automated_2021} use machine learning techniques that match people across censuses on name, place of birth, and birth year. The resulting panel is available for extraction through IPUMS. I restrict my analysis to people I observe and track over all four census years: 1910, 1920, 1930, and 1940.
+
+
+I use these data to measure the effects of U.S. Prohibition on people in alcohol-related employment (ARE) prior to Prohibition; that is, in 1910. I restrict my sample to people who, in 1910, were between ages 18 and 55 (inclusively) and are in the labor force. Among this sample, I classify people as being in ARE based on their industry and occupation, according to the Census Bureau's 1950 standardized classification. I assign people in ``Beverage industries'' (418) or ``Liquor stores'' (688), or working as ``Bartenders'' (750) as being in ARE; which is the treated group. The control group consists of people outside these industries and occupations who nevertheless share the same occupations as those in ARE. As an example, there are 394 bookkeepers in ARE and 26,463 bookkeepers in the control group. I further restrict the sample to occupations with at least five people in ARE, ensuring that each occupation is in each group.
+
+\input{results/Summ_Stats9}
+
+\subsection*{Outcomes}
+\addcontentsline{toc}{subsection}{--- Outcomes}
+
+To measure the effects that Prohibition had on workers in ARE, this study uses a series of constructed variables to analyze occupational outcomes. This includes several occupation scores and a prestige score that captures how an person's new occupation is viewed as well as a binary variable that indicates whether people migrated to better opportunities. All definitions are consistently measured across the census years.
+
+%The primary measure used to analyze job displacement is the occupation score, which assigns income scores to occupations in the 1950 classification based on their median incomes in 1950. In addition, I employ two supplementary measures of occupational standing: the Duncan Socioeconomic Index and the Nam-Powers-Boyd occupational status score. The Duncan Index combines income, education, and prestige for each 1950 occupation to produce a score ranging from 1 to 96 \citep{duncan_socioeconomic_1961}. The Nam-Powers-Boyd score similarly combines median earnings and educational attainment, weighting each equally, and varies from 0 to 100 \citep{nam_occupational_2004}.
+
+This analysis uses the occupation score as the primary outcome of interest. The occupation score assigns income scores to occupations in the 1950 classification, which it bases on the median incomes of those occupations in 1950. I also employ two supplementary measures of occupational standing: the Duncan Socioeconomic Index and the Nam-Powers-Boyd occupational status score. The Duncan Index combines income, education, and prestige for each 1950 occupation to produce a score ranging from 1 to 96 \citep{duncan_socioeconomic_1961}. The Nam-Powers-Boyd score similarly combines median earnings and educational attainment, weighting each equally, and varies from 0 to 100 \citep{nam_occupational_2004}.
+
+
+The Siegel Prestige Score uses a series of surveys from the National Opinion Research Center conducted in the 1960s to assign a prestige score to all 1950 occupations. While the surveys use different rating systems to measure occupational prestige, \cite{siegel_prestige_1971} transforms the ratings into a single metric.
+
+%The binary migration indicator uses an individual's county of residence in 1910 as a baseline. If an individual's county of residence changes in any of the subsequent census years (1920–1940), they are classified as having migrated for all periods.
+
+The migration variable indicates whether a person changes county of residence since 1910. If an person's county of residence changes in any of the subsequent census years (1920–1940), this analysis classifies them as having migrated for all periods.
+
+    
+Table \ref{Summary Statistics} reports the means of key outcome and control variables across three periods: the pre-Prohibition period (1910), the Prohibition period (1920 and 1930, averaged), and the post-Prohibition period (1940). The treatment and control groups share broadly similar characteristics. Two notable exceptions emerge: people in ARE are substantially more likely to be foreign-born, and women are far less likely to work in ARE than in non-ARE employment. There are very few women and very few non-white people in the data, especially in ARE.
+    

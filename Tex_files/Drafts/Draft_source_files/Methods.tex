@@ -1,0 +1,18 @@
+\section{Methods}
+
+This study adapt the regression framework developed by \citet{aizer_daughters_2025}, which compares people in alcohol-related employment (ARE) in 1910 to those in similar occupations in other industries. The following equation is used to estimate the effects on workers in ARE for 1920 and 1930, the years during Prohibition, and 1940, the first post-Prohibition census year following its repeal in 1933 by leveraging outcomes in 1910 as a baseline.
+
+\begin{equation}
+    y_{it} = \alpha + 
+    \sum_{p} \gamma_{p} \left(
+        \mathbb{1}_{it}(p) \times A_{i, 1910} 
+    \right) +  X_{i, 1910} \mbfdelta + 
+    \epsilon_{it}
+\end{equation}
+
+%\noindent where $y_{it}$ is the outcome for person $i$ in year $t$ for persons $i = 1, ... , N_t$ and years $t=1920, 1930, 1940$ and $p\in[1920,1930,1940]$. $\mathbb{1}_{i}(t)$ is a vector of time indicators for years $t=1920, 1930, 1940$.  $A_{i, 1910}$ is an indicator for if a person was in ARE in 1910. $X_{i, 1910}$ is a vector of worker characteristics, all measured in 1910 that include age, sex, whether or not they were born in the United States, their county of residence, marital status, whether they are in an urban area, and if they have children. By controlling for county of residence, the regression parameters are identified by within county changes.
+
+\noindent where $y_{it}$ is the outcome for person $i$ in year $t$ for persons $i = 1, ... , N_t$ and for years $t=1920, 1930, 1940$ and $p\in[1920,1930,1940]$. $\mathbb{1}_{it}(p)$ is a vector of variables that indicate years $p=1920, 1930, 1940$.  $A_{i, 1910}$ is an variable that indicates if a person was in ARE in 1910. $X_{i, 1910}$ is a vector of 1910 worker characteristics that include age, sex, whether or not they were born in the United States, their county of residence, marital status, whether they are in an urban area, and if they have children.
+
+
+This study estimates this equation by OLS with standard errors clustered at the county level. To ensure the robustness of my results, this study compares two ARE definitions developed by \citet{aizer_daughters_2025}, the ``liberal'' and ``conservative'' definitions. The difference between the two is whether or not  the occupation Bartenders is in ARE. The liberal definition contains the ``Bartenders'' occupation and is the definition that I use in my analysis. It is closest to the ``liberal'' definition in \citet{aizer_daughters_2025}. Separately, to account for outlier occupations this study drops occupations that have fewer than a specified number of workers in ARE. Appendix Tables \ref{Rare Occupations Drop Testing 1 -- Liberal ARE Definition}, \ref{Rare Occupations Drop Testing 2 -- Liberal ARE Definition}, \ref{Rare Occupations Drop Testing 1 -- Conservative ARE Definition}, and \ref{Rare Occupations Drop Testing 2 -- Conservative ARE Definition} compare the strength of the estimates with different cut-offs for number of people in ARE. This study drops occupations with fewer than five individuals in ARE.
