@@ -86,5 +86,5 @@ gen int    npboss50 = max(1, min(1000, round(rnormal(450, 150), 1)))
 
 drop id_num u_treat age10
 
-save "../Data-Census/example_raw_census.dta", replace
-display as result "Synthetic IPUMS dataset saved to ../Data-Census/example_raw_census.dta"
+save "../Data_Census/example_raw_census.dta", replace
+display as result "Synthetic IPUMS dataset saved to ../Data_Census/example_raw_census.dta"

@@ -1,6 +1,6 @@
 *** Recoding
 
-if "$RAW_INPUT" == "" global RAW_INPUT "../Data-Census/usa_00030.dta"
+if "$RAW_INPUT" == "" global RAW_INPUT "../Data_Census/usa_00030.dta"
 use "$RAW_INPUT", clear
 
 ******************************************************************************************************
@@ -143,5 +143,5 @@ replace bpl =. if bpl == 999
 *edscor50
 replace edscor50 =. if edscor50 == 999.9
 
-if "$CLEAN_DATA" == "" global CLEAN_DATA "../Data-Census/temp_data_35-2.dta"
+if "$CLEAN_DATA" == "" global CLEAN_DATA "../Data_Census/temp_data_35-2.dta"
 save "$CLEAN_DATA", replace

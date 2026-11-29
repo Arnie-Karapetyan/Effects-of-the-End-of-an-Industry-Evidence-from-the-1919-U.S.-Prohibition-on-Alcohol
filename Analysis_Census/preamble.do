@@ -1,4 +1,4 @@
-if "$CLEAN_DATA" == "" global CLEAN_DATA "../Data-Census/temp_data_35-2.dta"
+if "$CLEAN_DATA" == "" global CLEAN_DATA "../Data_Census/temp_data_35-2.dta"
 use "$CLEAN_DATA", clear
 
 estimates clear

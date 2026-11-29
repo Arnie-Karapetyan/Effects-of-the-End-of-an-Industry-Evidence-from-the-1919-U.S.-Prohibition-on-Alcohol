@@ -42,12 +42,12 @@ global USE_EXAMPLE = 1
 
 if $USE_EXAMPLE == 1 {
     do "00_make_example_data.do"
-    global RAW_INPUT  "../Data-Census/example_raw_census.dta"
-    global CLEAN_DATA "../Data-Census/example_clean_panel.dta"
+    global RAW_INPUT  "../Data_Census/example_raw_census.dta"
+    global CLEAN_DATA "../Data_Census/example_clean_panel.dta"
 }
 else {
-    global RAW_INPUT  "../Data-Census/usa_00030.dta"
-    global CLEAN_DATA "../Data-Census/temp_data_35-2.dta"
+    global RAW_INPUT  "../Data_Census/usa_00030.dta"
+    global CLEAN_DATA "../Data_Census/temp_data_35-2.dta"
 }
 
 *------------------------------------------------------------------------------*

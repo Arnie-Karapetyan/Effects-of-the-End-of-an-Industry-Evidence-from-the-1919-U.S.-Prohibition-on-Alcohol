@@ -30,4 +30,4 @@ foreach num of numlist 5 20 30 40 50 60 70 80 90 100 {
 ************************************************************************************
 
 estimates dir
-estwrite * using "../Data-Census/ARE_robustness_results", replace
+estwrite * using "../Data_Census/ARE_robustness_results", replace

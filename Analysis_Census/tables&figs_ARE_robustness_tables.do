@@ -1,6 +1,6 @@
 *** Tables and Figures: Robustness For the Appendix
 
-estread using "../Data-Census/ARE_robustness_results"
+estread using "../Data_Census/ARE_robustness_results"
 
 ************************************************************************************
 

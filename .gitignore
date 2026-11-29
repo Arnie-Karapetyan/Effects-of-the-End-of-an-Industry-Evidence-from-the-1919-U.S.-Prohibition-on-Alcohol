@@ -9,7 +9,7 @@
 *.gph
 
 # Allow the synthetic raw example dataset for public replication testing
-!Data-Census/example_raw_census.dta
+!Data_Census/example_raw_census.dta
 
 # ==============================================================================
 # 2. LaTeX Build Artifacts (keep .tex, .bib, .bst, and final .pdf files)

@@ -46,4 +46,4 @@ foreach y in $ylist {
 }
 
 estimates dir
-estwrite * using "../Data-Census/main_results", replace
+estwrite * using "../Data_Census/main_results", replace
