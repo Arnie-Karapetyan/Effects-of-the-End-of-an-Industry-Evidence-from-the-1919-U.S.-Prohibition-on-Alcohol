@@ -20,8 +20,6 @@ The package includes all code required to:
 
 # Replication Package: *Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol*
 
----
-
 ## Overview
 
 This repository contains the Stata replication scripts, synthetic test dataset, and exported LaTeX table fragments for *"Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol."*
