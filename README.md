@@ -18,10 +18,6 @@ The package includes all code required to:
 3. Estimate regression models.
 4. Export all final summary tables and figures in LaTeX format.
 
-## Overview
-
-This repository contains the Stata replication scripts, synthetic test dataset, and exported LaTeX table fragments for *"Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol."*
-
 This thesis examines the labor market effects of the 1919 U.S. Prohibition of alcohol, using its sudden, nationwide elimination of the alcohol industry as a natural experiment to study industry-wide job displacement. I use linked full-count Census data from 1910–1940 to track individuals in alcohol-related employment over decades. I compare workers in alcohol-related employment in 1910 to observably similar workers in other industries, estimating effects on occupational standing and migration in 1920, 1930, and 1940. I find that workers in alcohol-related employment experienced persistent declines in occupational income, prestige, and socioeconomic status that lasted through Prohibition and after its 1933 repeal, indicating lasting career scarring rather than temporary displacement. Contrary to standard job-loss models, these workers were also less likely to migrate than their counterparts. This is likely because Prohibition eliminated alcohol-related jobs everywhere simultaneously, removing any incentive to relocate.
 
 ---
