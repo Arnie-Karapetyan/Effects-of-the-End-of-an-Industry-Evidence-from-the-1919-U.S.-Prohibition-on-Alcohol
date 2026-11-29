@@ -1,9 +1,9 @@
 # Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol
 
-**Author:** Arnie Karapetyan
-**Affiliation:** CUNY Hunter College, Department of Economics
-**Thesis Advisor:** Dr. Partha Deb
-**Contact:** arnie.karapetyan@gmail.com
+**Author:** Arnie Karapetyan<br>
+**Affiliation:** CUNY Hunter College, Department of Economics<br>
+**Thesis Advisor:** Dr. Partha Deb<br>
+**Contact:** arnie.karapetyan@gmail.com<br>
 
 ---
 
