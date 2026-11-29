@@ -20,10 +20,6 @@ The package includes all code required to:
 
 # Replication Package: *Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol*
 
-**Author:** Arnie Karapetyan
-**Institution:** Hunter College, City University of New York (M.A. in Economics)
-**Repository:** [github.com/Arnie-Karapetyan/thesis_replication](https://github.com/Arnie-Karapetyan/thesis_replication)
-
 ---
 
 ## Overview
@@ -48,7 +44,7 @@ thesis_replication/
 │   ├── tables&figs_reg_tables.do            # Exports main and heterogeneity regression tables (.tex)
 │   ├── tables&figs_ARE_robustness_regs.do   # Estimates rare-occupation drop robustness checks
 │   └── tables&figs_ARE_robustness_tables.do # Exports Liberal and Conservative ARE robustness tables (.tex)
-├── Data-Census/
+├── Data_Census/
 │   └── example_raw_census.dta               # Synthetic raw IPUMS dataset (tracked for code verification)
 ├── Tex_files/
 │   ├── results/                             # Auto-generated LaTeX table fragments (.tex)
