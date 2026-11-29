@@ -1,27 +1,11 @@
 *** Tables and Figures: Regression Results
 
-capture cd "/Users/arniekarapetyan/Hunter College Dropbox/Arnie Karapetyan/Hunter/Semester_8/AK_Thesis/Analysis_Census"
-capture cd "C:\Users\Arnie\Hunter College Dropbox\Arnie Karapetyan\Hunter\Semester_8\AK_Thesis\Analysis_Census"
+****************************************************************************************************
+
+estread using "../Data-Census/main_results"
 
 ****************************************************************************************************
 
-*use "../Data-Census/temp_data1.dta", clear
-*estimates use "../Data-Census/temp_data1.ster"
-
-estread using "../Data-Census/temp_data5"
-
-macro drop _all
-
-* Global variables for regression loops
-
-global ARE LIB_ARE // choice definition for ARE variable
-global areocccount lib_areocccount // choice definition for occupation count variable
-global arenumber = 5 // used for dropping outlier occupations with less than 5 people
-
-global ylist occscore sei presgl erscor50 edscor50 npboss50 migr // Outcomes of interest
-global xlist us_born cat_age marstn_1910 urbanind_1910 racei sex has_child_1910 // Covariates for regression
-
-macro list ylist xlist arenumber areocccount ARE
 
 *** 1. Main Tables
 ** List of Main Tables
@@ -74,7 +58,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table Outout into thesis
 esttab ols_reg_occscore ols_reg_sei ols_reg_presgl ols_reg_npboss50 ols_reg_migr ///
-using ../Tex_files/Thesis_KM/results/main_ols_1.tex, replace /// 
+using ../Tex_files/results/main_ols_1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%4.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ "\multicolumn{1}{c}{@}")) ///
@@ -87,7 +71,7 @@ refcat( .age, nolabel) ///
 keep(1.LIB_ARE#1920.year 1.LIB_ARE#1930.year 1.LIB_ARE#1940.year) ///
 order() /// 
 indicate() ///
-nonotes addnotes("\begin{minipage}{10.5cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10.5cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 ** Heterogeneity by covars
@@ -120,7 +104,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Migration - Sex, Race, White Male
 esttab migr_sex_0 migr_sex_1 migr_racei_0 migr_racei_1 white_men_migr ///
-using ../Tex_files/Thesis_KM/results/main_het_migr1-1.tex, replace /// 
+using ../Tex_files/results/main_het_migr1-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -143,7 +127,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Migration by Sex and Race") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 ****
@@ -174,7 +158,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Occscore - Sex, Race, White Male
 esttab occscore_sex_0 occscore_sex_1 occscore_racei_0 occscore_racei_1 white_men_occscore ///
-using ../Tex_files/Thesis_KM/results/main_het_occscore1-1.tex, replace /// 
+using ../Tex_files/results/main_het_occscore1-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -197,7 +181,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Occscore by Sex and Race") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 * Heterogeneity by:
@@ -229,7 +213,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Migration - Sex, Race, White Male
 esttab migr_us_born_0 migr_us_born_1 migr_urbanind_1910_0 migr_urbanind_1910_1 migr_has_child_1910_0 migr_has_child_1910_1 ///
-using ../Tex_files/Thesis_KM/results/main_het_migr2-1.tex, replace /// 
+using ../Tex_files/results/main_het_migr2-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -252,7 +236,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Migration by U.S. Born, Urban Status, and Children") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 * Stata Table - Occscore - U.S. Born, Urban Status, Children
@@ -281,7 +265,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Occscore - U.S. Born, Urban Status, Children
 esttab occscore_us_born_0 occscore_us_born_1 occscore_urbanind_1910_0 occscore_urbanind_1910_1 occscore_has_child_1910_0 occscore_has_child_1910_1 ///
-using ../Tex_files/Thesis_KM/results/main_het_occscore2-1.tex, replace /// 
+using ../Tex_files/results/main_het_occscore2-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -304,7 +288,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Occscore by U.S. Born, Urban Status, and Children") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 **************************************************************************************************
 
@@ -341,7 +325,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Duncan SEI - Sex, Race, White Male
 esttab sei_sex_* sei_racei_* white_men_sei ///
-using ../Tex_files/Thesis_KM/results/main_het_sei1-1.tex, replace /// 
+using ../Tex_files/results/main_het_sei1-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -364,7 +348,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Duncan Index by Sex and Race") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 * Prestige
 * Stata Table - Prestige - Sex, Race, White Male
@@ -393,7 +377,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Prestige - Sex, Race, White Male
 esttab presgl_sex_* presgl_racei_* white_men_presgl ///
-using ../Tex_files/Thesis_KM/results/main_het_prestige1-1.tex, replace /// 
+using ../Tex_files/results/main_het_prestige1-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -416,7 +400,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Prestige by Sex and Race") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 * Nam-Boyd-Power
@@ -446,7 +430,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Nam-Boyd-Power - Sex, Race, White Male
 esttab npboss50_sex_* npboss50_racei_* white_men_npboss50 ///
-using ../Tex_files/Thesis_KM/results/main_het_namboydpower1-1.tex, replace /// 
+using ../Tex_files/results/main_het_namboydpower1-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -469,7 +453,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Nam-Boyd-Power by Sex and Race") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{10cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 **      - U.S. Born, Urban Status, Children
@@ -501,7 +485,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Duncan SEI - U.S. Born, Urban Status, Children
 esttab sei_us_born_* sei_urbanind_* sei_has_child_1910_* ///
-using ../Tex_files/Thesis_KM/results/main_het_sei2-1.tex, replace /// 
+using ../Tex_files/results/main_het_sei2-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -524,7 +508,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Duncan Index by U.S. Born, Urban Status, and Children") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 * Prestige
 * Stata Table - Prestige - U.S. Born, Urban Status, Children
@@ -553,7 +537,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Prestige - U.S. Born, Urban Status, Children
 esttab presgl_us_born_* presgl_urbanind_* presgl_has_child_1910_* ///
-using ../Tex_files/Thesis_KM/results/main_het_prestige2-1.tex, replace /// 
+using ../Tex_files/results/main_het_prestige2-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -576,7 +560,7 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Prestige by U.S. Born, Urban Status, and Children") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")
 
 
 * Nam-Boyd-Power
@@ -606,7 +590,7 @@ nonotes addnotes("Notes: p-values in parenthesis. Standard errors clustered at t
 
 * Latex Table - Nam-Boyd-Power - U.S. Born, Urban Status, Children
 esttab npboss50_us_born_* npboss50_urbanind_* npboss50_has_child_1910_* ///
-using ../Tex_files/Thesis_KM/results/main_het_namboydpower2-1.tex, replace /// 
+using ../Tex_files/results/main_het_namboydpower2-1.tex, replace /// 
 prehead("\begin{table}[htbp]\centering\scriptsize \caption{@title} \label{@title} \begin{tabular}{l*{8}{D{.}{.}{2.3}}} \toprule") ////
 b(3) p(3) ///
 stats(r2 N, fmt(%5.3f %9.0fc) labels("$\mathnormal{R^2}$" "$\mathnormal{N}$") layout(@ \multicolumn{1}{c}{@})) ///
@@ -629,4 +613,4 @@ nonumber nostar nodepvars booktabs noobs ///
     collabels(none) ///
 title("Estimated Effects of Prohibition on Nam-Boyd-Power by U.S. Born, Urban Status, and Children") ///
 indicate() ///
-nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects included.\\ \emph{Source:}~U.S. Census, years 1910-1940. \end{minipage}")
+nonotes addnotes("\begin{minipage}{11cm} \scriptsize \vspace{2pt} \emph{Notes:}~$\mathnormal{p}$-values in parenthesis. Standard errors clustered at the 1910 county level. Effects for age, sex, county, urban status, having children, marital status, birthplace, and year are included.\\ \emph{Source:}~U.S. Census, 1910-1940. \end{minipage}")

@@ -1,33 +1,35 @@
-# Data formats (keeps licensed and large microdata off GitHub)
+# ==============================================================================
+# 1. Stata Datasets, Estimation Archives & Logs
+# ==============================================================================
 *.dta
-*.csv
-*.tsv
-*.xlsx
-*.xls
-*.rds
-*.RData
-
-# Preserve folder structure even when empty
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!output/tables/.gitkeep
-!output/figures/.gitkeep
-
-# Stata logs and files
+*.ster
+*.sters
 *.log
 *.smcl
+*.gph
 
-# LaTeX auxiliary build files
+# Allow the synthetic raw example dataset for public replication testing
+!Data-Census/example_raw_census.dta
+
+# ==============================================================================
+# 2. LaTeX Build Artifacts (keep .tex, .bib, .bst, and final .pdf files)
+# ==============================================================================
 *.aux
 *.bbl
 *.blg
-*.fls
 *.fdb_latexmk
-*.synctex.gz
+*.fls
+*.lof
+*.lot
 *.out
+*.synctex.gz
 *.toc
 
-# macOS system clutter
+# ==============================================================================
+# 3. macOS, Windows & Editor Metadata
+# ==============================================================================
 .DS_Store
-.AppleDouble
-.LSOverride
+Icon?
+._*
+Thumbs.db
+.vscode/

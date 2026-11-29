@@ -1,4 +1,5 @@
-use "../Data-Census/temp_data_35-2.dta", clear
+if "$CLEAN_DATA" == "" global CLEAN_DATA "../Data-Census/temp_data_35-2.dta"
+use "$CLEAN_DATA", clear
 
 estimates clear
 
@@ -88,8 +89,6 @@ label variable sizepl_1910 "Size of place of residence in 1910"
 label values sizepl_1910 SIZEPL
 
 ****************************************************************************************************
-
-macro drop _all
 
 * Global variables for regression loops
 
