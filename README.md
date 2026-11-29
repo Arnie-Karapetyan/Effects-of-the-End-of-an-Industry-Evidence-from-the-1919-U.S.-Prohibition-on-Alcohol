@@ -1,4 +1,4 @@
-# Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol
+# Replication Package: *Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol*
 
 **Author:** Arnie Karapetyan<br>
 **Affiliation:** CUNY Hunter College, Department of Economics<br>
@@ -17,8 +17,6 @@ The package includes all code required to:
 2. Clean data.
 3. Estimate regression models.
 4. Export all final summary tables and figures in LaTeX format.
-
-# Replication Package: *Effects of the End of an Industry: Evidence from the 1919 U.S. Prohibition on Alcohol*
 
 ## Overview
 
